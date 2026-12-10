@@ -45,6 +45,8 @@ public class EnvironmentalBiomeTags {
 
 	public static final TagKey<Biome> HAS_MUD_DISK = biomeTag("has_feature/mud_disk");
 
+	public static final TagKey<Biome> HAS_OUTCROP_STONE_RAISE = biomeTag("has_outcrop_stone_raise");
+
 	public static final TagKey<Biome> IS_RAINFOREST = TagUtil.biomeTag(EnvironmentalConstants.ATMOSPHERIC, "is_rainforest");
 	public static final TagKey<Biome> IS_DUNES = TagUtil.biomeTag(EnvironmentalConstants.ATMOSPHERIC, "is_dunes");
 
