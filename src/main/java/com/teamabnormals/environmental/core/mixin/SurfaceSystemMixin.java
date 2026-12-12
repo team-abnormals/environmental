@@ -1,9 +1,12 @@
 package com.teamabnormals.environmental.core.mixin;
 
-import com.teamabnormals.environmental.core.other.util.StoneRaiseInfo;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.teamabnormals.environmental.core.other.tags.EnvironmentalBiomeTags;
+import com.teamabnormals.environmental.core.other.util.StoneRaise;
 import com.teamabnormals.environmental.core.registry.datapack.EnvironmentalNoiseParameters;
-import net.minecraft.core.BlockPos;
+import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -13,7 +16,6 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.BlockColumn;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
@@ -24,18 +26,11 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 @Mixin(SurfaceSystem.class)
 public abstract class SurfaceSystemMixin {
 	@Unique
 	private NormalNoise environmental$pineBarrensStoneNoise;
-	@Unique
-	private StoneRaiseInfo[][] environmental$stoneRaises;
-	@Unique
-	private boolean environmental$stoneRaised;
-	@Unique
-	private boolean environmental$collectedRaiseInfo;
 
 	@Shadow
 	@Final
@@ -44,102 +39,93 @@ public abstract class SurfaceSystemMixin {
 	@Inject(method = "<init>", at = @At("TAIL"))
 	private void SurfaceSystem(RandomState randomState, BlockState defaultBlock, int seaLevel, PositionalRandomFactory noiseRandom, CallbackInfo ci) {
 		this.environmental$pineBarrensStoneNoise = randomState.getOrCreateNoise(EnvironmentalNoiseParameters.PINE_BARRENS_STONE);
-		this.environmental$stoneRaises = new StoneRaiseInfo[16][16];
-		this.environmental$stoneRaised = false;
 	}
 
-	@Inject(method = "buildSurface", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/BiomeManager;getBiome(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/Holder;", shift = At.Shift.BEFORE, ordinal = 0), locals = LocalCapture.CAPTURE_FAILHARD)
-	private void collectRaises(RandomState randomState, BiomeManager biomeManager, Registry<Biome> registry, boolean useLegacyRandomSource, WorldGenerationContext context, final ChunkAccess chunkAccess, NoiseChunk noiseChunk, SurfaceRules.RuleSource ruleSource, CallbackInfo ci, final BlockPos.MutableBlockPos mutable, ChunkPos chunkPos, int i, int j, BlockColumn blockColumn, SurfaceRules.Context surfaceRulesContext, SurfaceRules.SurfaceRule surfaceRule, BlockPos.MutableBlockPos mutable1, int k, int l, int i1, int j1, int k1) {
+	@Inject(method = "buildSurface", at = @At(value = "HEAD"))
+	private void collectRaises(RandomState randomState, BiomeManager biomeManager, Registry<Biome> registry, boolean useLegacyRandomSource, WorldGenerationContext context, final ChunkAccess chunkAccess, NoiseChunk noiseChunk, SurfaceRules.RuleSource ruleSource, CallbackInfo ci,
+							   @Share("stoneRaises") LocalRef<StoneRaise[][]> raises,
+							   @Share("doStoneRaise") LocalRef<Boolean> doStoneRaise) {
+		raises.set(new StoneRaise[16][16]);
+		doStoneRaise.set(false);
+	}
+
+	@Inject(method = "buildSurface", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/BiomeManager;getBiome(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/Holder;", shift = At.Shift.BEFORE, ordinal = 0))
+	private void collectRaises(RandomState randomState, BiomeManager biomeManager, Registry<Biome> registry, boolean useLegacyRandomSource, WorldGenerationContext context, final ChunkAccess chunkAccess, NoiseChunk noiseChunk, SurfaceRules.RuleSource ruleSource, CallbackInfo ci,
+							   @Local(ordinal = 1) MutableBlockPos mutable1,
+							   @Local(ordinal = 2) int k,
+							   @Local(ordinal = 3) int l,
+							   @Local(ordinal = 4) int i1,
+							   @Local(ordinal = 5) int j1,
+							   @Share("stoneRaises") LocalRef<StoneRaise[][]> raises,
+							   @Share("doStoneRaise") LocalRef<Boolean> doStoneRaise) {
 		int y = chunkAccess.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, k, l) + 1;
 		Holder<Biome> biome = biomeManager.getBiome(mutable1.set(i1, y - 1, j1));
-		if (biome.is(EnvironmentalBiomeTags.HAS_OUTCROP_STONE_RAISE)) {
+		if (biome.is(EnvironmentalBiomeTags.HAS_OUTCROP_STONE_RAISING)) {
 			double noise = this.environmental$getNoiseAt(i1, j1);
 			boolean shouldRaise = noise > 0.0D;
-			this.environmental$stoneRaises[k][l] = new StoneRaiseInfo(y, y + environmental$getRaise(noise), shouldRaise);
-			this.environmental$collectedRaiseInfo = true;
+			raises.get()[k][l] = new StoneRaise(y, y + environmental$getRaise(noise), shouldRaise);
 			if (shouldRaise)
-				this.environmental$stoneRaised = true;
+				doStoneRaise.set(true);
 		}
 	}
 
 	@Inject(method = "buildSurface", at = @At("TAIL"))
-	private void generateRaisedStone(RandomState randomState, BiomeManager biomeManager, Registry<Biome> registry, boolean useLegacyRandomSource, WorldGenerationContext context, final ChunkAccess chunk, NoiseChunk noiseChunk, SurfaceRules.RuleSource ruleSource, CallbackInfo ci) {
-		if (this.environmental$collectedRaiseInfo) {
-			if (this.environmental$stoneRaised) {
-				final BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
-				final ChunkPos chunkPos = chunk.getPos();
-				int chunkX = chunkPos.getMinBlockX();
-				int chunkZ = chunkPos.getMinBlockZ();
-				BlockColumn blockColumn = new BlockColumn() {
-					@Override
-					public BlockState getBlock(int y) {
-						return chunk.getBlockState(mutable.setY(y));
+	private void generateRaisedStone(RandomState randomState, BiomeManager biomeManager, Registry<Biome> registry, boolean useLegacyRandomSource, WorldGenerationContext context, final ChunkAccess chunk, NoiseChunk noiseChunk, SurfaceRules.RuleSource ruleSource, CallbackInfo ci,
+									 @Share("stoneRaises") LocalRef<StoneRaise[][]> raises,
+									 @Share("doStoneRaise") LocalRef<Boolean> doStoneRaise) {
+		if (doStoneRaise.get()) {
+			final MutableBlockPos mutable = new MutableBlockPos();
+			final ChunkPos chunkPos = chunk.getPos();
+			int chunkX = chunkPos.getMinBlockX();
+			int chunkZ = chunkPos.getMinBlockZ();
+			StoneRaise[][] raisesArray = raises.get();
+
+			for (int x = 0; x < 16; ++x) {
+				for (int z = 0; z < 16; ++z) {
+					StoneRaise raise = raisesArray[x][z];
+					if (raise == null || !raise.actuallyRaise())
+						continue;
+
+					int minY = raise.minY();
+					int maxY = raise.maxY();
+					int smoothing = 0;
+					mutable.setX(x + chunkX).setZ(z + chunkZ);
+
+					for (Direction direction : Direction.Plane.HORIZONTAL) {
+						int neighborX = x + direction.getStepX();
+						int neighborZ = z + direction.getStepZ();
+						if (neighborX >= 0 && neighborX < 16 && neighborZ >= 0 && neighborZ < 16) {
+							StoneRaise neighborRaise = raisesArray[neighborX][neighborZ];
+
+							if (neighborRaise == null) {
+								smoothing = 0;
+								maxY--;
+								break;
+							}
+
+							if (neighborRaise.maxY() > maxY) {
+								smoothing++;
+							} else if (neighborRaise.maxY() < maxY) {
+								smoothing--;
+							}
+						}
 					}
 
-					@Override
-					public void setBlock(int y, BlockState state) {
+					if (smoothing >= 3)
+						maxY++;
+					else if (smoothing <= -3)
+						maxY--;
+
+					for (int i = minY; i < maxY; ++i) {
 						LevelHeightAccessor heightAccessor = chunk.getHeightAccessorForGeneration();
-						if (y >= heightAccessor.getMinBuildHeight() && y < heightAccessor.getMaxBuildHeight()) {
-							chunk.setBlockState(mutable.setY(y), state, false);
-							if (!state.getFluidState().isEmpty()) {
-								chunk.markPosForPostprocessing(mutable);
-							}
-						}
-					}
-
-					@Override
-					public String toString() {
-						return "ChunkBlockColumn " + chunkPos;
-					}
-				};
-
-				for (int x = 0; x < 16; ++x) {
-					for (int z = 0; z < 16; ++z) {
-						StoneRaiseInfo raise = this.environmental$stoneRaises[x][z];
-						if (raise == null || !raise.shouldRaise())
-							continue;
-
-						int minY = raise.minY();
-						int maxY = raise.maxY();
-						int m = 0;
-						mutable.setX(x + chunkX).setZ(z + chunkZ);
-
-						for (Direction direction : Direction.Plane.HORIZONTAL) {
-							int neighborX = x + direction.getStepX();
-							int neighborZ = z + direction.getStepZ();
-							if (neighborX >= 0 && neighborX < 16 && neighborZ >= 0 && neighborZ < 16) {
-								StoneRaiseInfo neighborRaise = this.environmental$stoneRaises[neighborX][neighborZ];
-
-								if (neighborRaise == null) {
-									m = 0;
-									maxY--;
-									break;
-								}
-
-								if (neighborRaise.maxY() > maxY) {
-									m++;
-								} else if (neighborRaise.maxY() < maxY) {
-									m--;
-								}
-							}
-						}
-
-						if (m >= 3)
-							maxY++;
-						else if (m <= -3)
-							maxY--;
-
-						for (int i = minY; i < maxY; ++i) {
-							blockColumn.setBlock(i, Blocks.STONE.defaultBlockState());
+						if (i >= heightAccessor.getMinBuildHeight() && i < heightAccessor.getMaxBuildHeight()) {
+							chunk.setBlockState(mutable.setY(i), Blocks.STONE.defaultBlockState(), false);
 						}
 					}
 				}
-
-				this.environmental$stoneRaised = false;
 			}
 
-			this.environmental$collectedRaiseInfo = false;
-			this.environmental$stoneRaises = new StoneRaiseInfo[16][16];
+			doStoneRaise.set(false);
 		}
 	}
 
