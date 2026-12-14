@@ -124,8 +124,6 @@ public abstract class SurfaceSystemMixin {
 					}
 				}
 			}
-
-			doStoneRaise.set(false);
 		}
 	}
 
