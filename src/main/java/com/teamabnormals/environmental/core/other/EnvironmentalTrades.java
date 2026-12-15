@@ -95,7 +95,7 @@ public class EnvironmentalTrades {
 					HashMap<VillagerType, Item> newTrades = new HashMap<>(trade.trades);
 
 					if (newTrades.get(VillagerType.SWAMP) == Items.DARK_OAK_BOAT) {
-						newTrades.replace(VillagerType.SWAMP, EnvironmentalItems.WILLOW_BOAT.getFirst().get());
+						newTrades.replace(VillagerType.SWAMP, EnvironmentalItems.WILLOW_BOAT.get());
 					}
 
 					trade.trades = ImmutableMap.copyOf(newTrades);

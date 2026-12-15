@@ -1,6 +1,7 @@
 package com.teamabnormals.environmental.core.data.server;
 
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.boatload.core.data.server.BoatloadRecipeProvider;
 import com.teamabnormals.clayworks.core.data.server.ClayworksRecipeProvider;
 import com.teamabnormals.environmental.core.Environmental;
@@ -8,6 +9,7 @@ import com.teamabnormals.environmental.core.other.EnvironmentalBlockFamilies;
 import com.teamabnormals.environmental.core.other.tags.EnvironmentalItemTags;
 import com.teamabnormals.environmental.core.registry.EnvironmentalItems;
 import com.teamabnormals.environmental.integration.boatload.EnvironmentalBoatTypes;
+import com.teamabnormals.environmental.integration.farmersdelight.FDRecipeProvider;
 import com.teamabnormals.woodworks.core.data.server.WoodworksRecipeProvider;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
@@ -168,6 +170,8 @@ public class EnvironmentalRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(consumer, WILLOW_WOOD, WILLOW_LOG);
 		woodFromLogs(consumer, STRIPPED_WILLOW_WOOD, STRIPPED_WILLOW_LOG);
 		hangingSign(consumer, WILLOW_HANGING_SIGNS.getFirst(), STRIPPED_WILLOW_LOG);
+		cabinet(consumer, WILLOW_CABINET, WILLOW_SLAB, WILLOW_TRAPDOOR);
+		shelf(consumer, WILLOW_SHELF, STRIPPED_WILLOW_LOG);
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HANGING_WILLOW_LEAVES, 3).define('#', WILLOW_LEAVES).pattern("#").pattern("#").pattern("#").unlockedBy(getHasName(WILLOW_LEAVES), has(WILLOW_LEAVES)).save(consumer);
 		WoodworksRecipeProvider.conditionalLeafPileRecipes(consumer, WILLOW_LEAVES, WILLOW_LEAF_PILE, Environmental.MOD_ID);
 		BoatloadRecipeProvider.boatRecipes(consumer, EnvironmentalBoatTypes.WILLOW);
@@ -179,6 +183,8 @@ public class EnvironmentalRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(consumer, PINE_WOOD, PINE_LOG);
 		woodFromLogs(consumer, STRIPPED_PINE_WOOD, STRIPPED_PINE_LOG);
 		hangingSign(consumer, PINE_HANGING_SIGNS.getFirst(), STRIPPED_PINE_LOG);
+		cabinet(consumer, PINE_CABINET, PINE_SLAB, PINE_TRAPDOOR);
+		shelf(consumer, PINE_SHELF, STRIPPED_PINE_LOG);
 		WoodworksRecipeProvider.conditionalLeafPileRecipes(consumer, PINE_LEAVES, PINE_LEAF_PILE, Environmental.MOD_ID);
 		BoatloadRecipeProvider.boatRecipes(consumer, EnvironmentalBoatTypes.PINE);
 		WoodworksRecipeProvider.baseRecipes(consumer, PINE_PLANKS, PINE_SLAB, PINE_BOARDS, PINE_BOOKSHELF, CHISELED_PINE_BOOKSHELF, PINE_LADDER, PINE_BEEHIVE, PINE_CHEST, TRAPPED_PINE_CHEST, Environmental.MOD_ID);
@@ -191,6 +197,8 @@ public class EnvironmentalRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(consumer, CEDAR_WOOD, CEDAR_LOG);
 		woodFromLogs(consumer, STRIPPED_CEDAR_WOOD, STRIPPED_CEDAR_LOG);
 		hangingSign(consumer, CEDAR_HANGING_SIGNS.getFirst(), STRIPPED_CEDAR_LOG);
+		cabinet(consumer, CEDAR_CABINET, CEDAR_SLAB, CEDAR_TRAPDOOR);
+		shelf(consumer, CEDAR_SHELF, STRIPPED_CEDAR_LOG);
 		WoodworksRecipeProvider.conditionalLeafPileRecipes(consumer, CEDAR_LEAVES, CEDAR_LEAF_PILE, Environmental.MOD_ID);
 		BoatloadRecipeProvider.boatRecipes(consumer, EnvironmentalBoatTypes.CEDAR);
 		WoodworksRecipeProvider.baseRecipes(consumer, CEDAR_PLANKS, CEDAR_SLAB, CEDAR_BOARDS, CEDAR_BOOKSHELF, CHISELED_CEDAR_BOOKSHELF, CEDAR_LADDER, CEDAR_BEEHIVE, CEDAR_CHEST, TRAPPED_CEDAR_CHEST, Environmental.MOD_ID);
@@ -201,6 +209,8 @@ public class EnvironmentalRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(consumer, PLUM_WOOD, PLUM_LOG);
 		woodFromLogs(consumer, STRIPPED_PLUM_WOOD, STRIPPED_PLUM_LOG);
 		hangingSign(consumer, PLUM_HANGING_SIGNS.getFirst(), STRIPPED_PLUM_LOG);
+		cabinet(consumer, PLUM_CABINET, PLUM_SLAB, PLUM_TRAPDOOR);
+		shelf(consumer, PLUM_SHELF, STRIPPED_PLUM_LOG);
 		leafPileRecipes(consumer, PLUM_LEAVES, PLUM_LEAF_PILE);
 		leafPileRecipes(consumer, CHEERFUL_PLUM_LEAVES, CHEERFUL_PLUM_LEAF_PILE);
 		leafPileRecipes(consumer, MOODY_PLUM_LEAVES, MOODY_PLUM_LEAF_PILE);
@@ -213,6 +223,8 @@ public class EnvironmentalRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(consumer, WISTERIA_WOOD, WISTERIA_LOG);
 		woodFromLogs(consumer, STRIPPED_WISTERIA_WOOD, STRIPPED_WISTERIA_LOG);
 		hangingSign(consumer, WISTERIA_HANGING_SIGNS.getFirst(), STRIPPED_WISTERIA_LOG);
+		cabinet(consumer, WISTERIA_CABINET, WISTERIA_SLAB, WISTERIA_TRAPDOOR);
+		shelf(consumer, WISTERIA_SHELF, STRIPPED_WISTERIA_LOG);
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, PINK_HANGING_WISTERIA_LEAVES, 3).define('#', PINK_WISTERIA_LEAVES).pattern("#").pattern("#").pattern("#").unlockedBy(getHasName(PINK_WISTERIA_LEAVES), has(PINK_WISTERIA_LEAVES)).save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BLUE_HANGING_WISTERIA_LEAVES, 3).define('#', BLUE_WISTERIA_LEAVES).pattern("#").pattern("#").pattern("#").unlockedBy(getHasName(BLUE_WISTERIA_LEAVES), has(BLUE_WISTERIA_LEAVES)).save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, PURPLE_HANGING_WISTERIA_LEAVES, 3).define('#', PURPLE_WISTERIA_LEAVES).pattern("#").pattern("#").pattern("#").unlockedBy(getHasName(PURPLE_WISTERIA_LEAVES), has(PURPLE_WISTERIA_LEAVES)).save(consumer);
@@ -227,5 +239,7 @@ public class EnvironmentalRecipeProvider extends BlueprintRecipeProvider {
 		WoodworksRecipeProvider.sawmillRecipes(consumer, EnvironmentalBlockFamilies.WISTERIA_PLANKS_FAMILY, EnvironmentalItemTags.WISTERIA_LOGS, WISTERIA_BOARDS, WISTERIA_LADDER, Environmental.MOD_ID);
 
 		carpet(consumer, SMOOTHCAP_MOSS, SMOOTHCAP_MOSS_BLOCK);
+
+		if (CompatUtil.farmersDelight()) FDRecipeProvider.addRecipes(consumer);
 	}
 }

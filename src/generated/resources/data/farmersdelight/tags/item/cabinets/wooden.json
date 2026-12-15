@@ -1,0 +1,9 @@
+{
+  "values": [
+    "environmental:willow_cabinet",
+    "environmental:pine_cabinet",
+    "environmental:cedar_cabinet",
+    "environmental:wisteria_cabinet",
+    "environmental:plum_cabinet"
+  ]
+}

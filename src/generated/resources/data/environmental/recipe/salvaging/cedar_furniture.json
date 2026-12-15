@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "environmental:cedar_door"
+        },
+        {
+          "item": "environmental:cedar_trapdoor"
+        },
+        {
+          "item": "environmental:cedar_sign"
+        },
+        {
+          "item": "environmental:cedar_hanging_sign"
+        },
+        {
+          "item": "environmental:cedar_fence"
+        },
+        {
+          "item": "environmental:cedar_fence_gate"
+        },
+        {
+          "item": "environmental:cedar_pressure_plate"
+        },
+        {
+          "item": "environmental:cedar_button"
+        },
+        {
+          "item": "environmental:cedar_boat"
+        },
+        {
+          "item": "environmental:cedar_cabinet"
+        }
+      ]
+    }
+  ],
+  "result": [
+    {
+      "chance": 0.75,
+      "item": {
+        "count": 1,
+        "id": "environmental:cedar_planks"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "axe_dig"
+    },
+    {
+      "tag": "minecraft:axes"
+    }
+  ]
+}

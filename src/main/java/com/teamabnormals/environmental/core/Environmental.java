@@ -14,7 +14,6 @@ import com.teamabnormals.environmental.core.data.server.modifiers.EnvironmentalD
 import com.teamabnormals.environmental.core.data.server.tags.*;
 import com.teamabnormals.environmental.core.other.*;
 import com.teamabnormals.environmental.core.registry.*;
-import com.teamabnormals.gallery.core.data.client.GalleryItemModelProvider;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -121,8 +120,6 @@ public class Environmental {
 		generator.addProvider(client, new EnvironmentalItemModelProvider(output, helper));
 		generator.addProvider(client, new EnvironmentalBlockStateProvider(output, helper));
 		generator.addProvider(client, new EnvironmentalSpriteSourceProvider(output, provider, helper));
-
-		generator.addProvider(client, new GalleryItemModelProvider(MOD_ID, output, helper, provider));
 	}
 
 	private void registerPayloadHandlers(RegisterPayloadHandlersEvent event) {

@@ -11,6 +11,7 @@ license = "https://github.com/team-abnormals/environmental/blob/main/LICENSE.txt
     version = "${mod_version}"
     logoFile = "logo.png"
     itemIcon = "environmental:slabfish_effigy"
+    enumExtensions = "META-INF/enum_extensions.json"
     configBackground = "environmental:textures/block/willow_planks.png"
     authors = "Team Abnormals"
     credits = "bageldotjpg, Farcr, hatsondogs, Jackson, Ocelot, Echolite, five"

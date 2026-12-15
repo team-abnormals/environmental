@@ -270,6 +270,8 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_WILLOW_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(WILLOW_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_WILLOW_BOOKSHELF.get());
+			this.add(WILLOW_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(WILLOW_SHELF.get());
 			this.add(WILLOW_LEAVES.get(), (block) -> createLeavesDrops(block, WILLOW_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 			this.add(HANGING_WILLOW_LEAVES.get(), BlockLootSubProvider::createShearsOnlyDrop);
 
@@ -298,6 +300,8 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_PINE_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(PINE_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_PINE_BOOKSHELF.get());
+			this.add(PINE_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(PINE_SHELF.get());
 			this.add(PINE_LEAVES.get(), (block) -> createLeavesDrops(block, PINE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
 			this.dropSelf(CEDAR_PLANKS.get());
@@ -325,6 +329,8 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_CEDAR_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(CEDAR_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_CEDAR_BOOKSHELF.get());
+			this.add(CEDAR_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(CEDAR_SHELF.get());
 			this.add(CEDAR_LEAVES.get(), (block) -> createLeavesDrops(block, CEDAR_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
 			this.dropSelf(PLUM_PLANKS.get());
@@ -349,6 +355,8 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_PLUM_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(PLUM_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_PLUM_BOOKSHELF.get());
+			this.add(PLUM_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(PLUM_SHELF.get());
 
 			this.add(PLUM_LEAVES.get(), (block) -> createPlumLeavesDrops(block, PLUM_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 			this.add(PLUM_LEAF_PILE.get(), this::createLeafPileDrops);
@@ -405,6 +413,8 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_WISTERIA_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(WISTERIA_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_WISTERIA_BOOKSHELF.get());
+			this.add(WISTERIA_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(WISTERIA_SHELF.get());
 
 			this.add(PINK_WISTERIA_LEAVES.get(), (block) -> createWisteriaLeavesDrops(block, PINK_WISTERIA_SAPLING.get(), DOUBLE_LEAVES_SAPLING_CHANCES));
 			this.add(BLUE_WISTERIA_LEAVES.get(), (block) -> createWisteriaLeavesDrops(block, BLUE_WISTERIA_SAPLING.get(), DOUBLE_LEAVES_SAPLING_CHANCES));

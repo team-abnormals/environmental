@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "environmental:block/pine_cabinet_front",
+    "side": "environmental:block/pine_cabinet_side",
+    "top": "environmental:block/pine_cabinet_top"
+  }
+}

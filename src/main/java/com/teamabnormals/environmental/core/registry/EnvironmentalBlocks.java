@@ -1,10 +1,7 @@
 package com.teamabnormals.environmental.core.registry;
 
 import com.mojang.datafixers.util.Pair;
-import com.teamabnormals.blueprint.common.block.BlueprintBeehiveBlock;
-import com.teamabnormals.blueprint.common.block.BlueprintDirectionalBlock;
-import com.teamabnormals.blueprint.common.block.LeafPileBlock;
-import com.teamabnormals.blueprint.common.block.LogBlock;
+import com.teamabnormals.blueprint.common.block.*;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintChestBlock;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintTrappedChestBlock;
 import com.teamabnormals.blueprint.common.block.sign.BlueprintCeilingHangingSignBlock;
@@ -14,6 +11,7 @@ import com.teamabnormals.blueprint.common.block.sign.BlueprintWallSignBlock;
 import com.teamabnormals.blueprint.common.block.thatch.ThatchBlock;
 import com.teamabnormals.blueprint.common.block.thatch.ThatchSlabBlock;
 import com.teamabnormals.blueprint.common.block.thatch.ThatchStairBlock;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
@@ -23,13 +21,13 @@ import com.teamabnormals.environmental.core.Environmental;
 import com.teamabnormals.environmental.core.other.EnvironmentalConstants;
 import com.teamabnormals.environmental.core.other.EnvironmentalProperties;
 import com.teamabnormals.environmental.core.other.EnvironmentalTreeGrowers;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import com.teamabnormals.environmental.integration.farmersdelight.FDIntegration;
+import com.teamabnormals.environmental.integration.vanillabackport.VBIntegration;
+import com.teamabnormals.woodworks.core.Woodworks;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -40,8 +38,8 @@ import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
-import java.util.function.Predicate;
-
+import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.modLoaded;
+import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.ofID;
 import static net.minecraft.world.item.CreativeModeTabs.*;
 import static net.minecraft.world.item.crafting.Ingredient.of;
 
@@ -97,7 +95,7 @@ public class EnvironmentalBlocks {
 	public static final DeferredBlock<Block> MYCELIUM_SPROUTS = BLOCKS.createBlock("mycelium_sprouts", () -> new MyceliumSproutsBlock(EnvironmentalProperties.MYCELIUM_SPROUTS));
 	public static final DeferredBlock<Block> GIANT_TALL_GRASS = BLOCKS.createBlock("giant_tall_grass", () -> new DoublePlantBlock(EnvironmentalProperties.applyBetterXZOffset(Block.Properties.ofFullCopy(Blocks.TALL_GRASS))));
 	public static final DeferredBlock<Block> CUP_LICHEN = BLOCKS.createBlock("cup_lichen", () -> new CupLichenBlock(EnvironmentalProperties.CUP_LICHEN));
-	public static final DeferredBlock<Block> TREE_LICHEN = BLOCKS.createBlock("tree_lichen",  () -> new TreeLichenBlock(EnvironmentalProperties.TREE_LICHEN));
+	public static final DeferredBlock<Block> TREE_LICHEN = BLOCKS.createBlock("tree_lichen", () -> new TreeLichenBlock(EnvironmentalProperties.TREE_LICHEN));
 	public static final DeferredBlock<Block> CACTUS_BOBBLE = BLOCKS.createBlockNoItem("cactus_bobble", () -> new CactusBobbleBlock(EnvironmentalProperties.CACTUS_BOBBLE));
 	public static final DeferredBlock<Block> SHRUB = BLOCKS.createBlock("shrub", () -> new ShrubBlock(EnvironmentalProperties.SHRUB));
 	public static final DeferredBlock<Block> FLOWERING_SHRUB = BLOCKS.createBlock("flowering_shrub", () -> new ShrubBlock(EnvironmentalProperties.SHRUB));
@@ -241,7 +239,8 @@ public class EnvironmentalBlocks {
 	public static final DeferredBlock<Block> WILLOW_LEAF_PILE = BLOCKS.createBlock("willow_leaf_pile", () -> new LeafPileBlock(EnvironmentalProperties.WILLOW.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> WILLOW_CHEST = BLOCKS.createChestBlock("willow", EnvironmentalProperties.WILLOW.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_WILLOW_CHEST = BLOCKS.createTrappedChestBlock("willow", EnvironmentalProperties.WILLOW.chest());
-
+	public static final DeferredBlock<Block> WILLOW_CABINET = BLOCKS.createBlock("willow_cabinet", CompatUtil.farmersDelight() ? FDIntegration.WILLOW_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> WILLOW_SHELF = BLOCKS.createBlock("willow_shelf", CompatUtil.vanillaBackport() ? VBIntegration.WILLOW_SHELF : BlueprintShelfBlock::new);
 	// Pine //
 
 	public static final DeferredBlock<Block> STRIPPED_PINE_LOG = BLOCKS.createBlock("stripped_pine_log", () -> new RotatedPillarBlock(EnvironmentalProperties.PINE.log()));
@@ -271,6 +270,8 @@ public class EnvironmentalBlocks {
 	public static final DeferredBlock<Block> PINE_LEAF_PILE = BLOCKS.createBlock("pine_leaf_pile", () -> new LeafPileBlock(EnvironmentalProperties.PINE.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> PINE_CHEST = BLOCKS.createChestBlock("pine", EnvironmentalProperties.PINE.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_PINE_CHEST = BLOCKS.createTrappedChestBlock("pine", EnvironmentalProperties.PINE.chest());
+	public static final DeferredBlock<Block> PINE_CABINET = BLOCKS.createBlock("pine_cabinet", CompatUtil.farmersDelight() ? FDIntegration.PINE_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> PINE_SHELF = BLOCKS.createBlock("pine_shelf", CompatUtil.vanillaBackport() ? VBIntegration.PINE_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> PINECONE = BLOCKS.createBlock("pinecone", () -> new PineconeBlock(EnvironmentalProperties.PINECONE.randomTicks()));
 	public static final DeferredBlock<Block> WAXED_PINECONE = BLOCKS.createBlock("waxed_pinecone", () -> new WaxedPineconeBlock(EnvironmentalProperties.PINECONE));
@@ -304,6 +305,8 @@ public class EnvironmentalBlocks {
 	public static final DeferredBlock<Block> CEDAR_LEAF_PILE = BLOCKS.createBlock("cedar_leaf_pile", () -> new LeafPileBlock(EnvironmentalProperties.CEDAR.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> CEDAR_CHEST = BLOCKS.createChestBlock("cedar", EnvironmentalProperties.CEDAR.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_CEDAR_CHEST = BLOCKS.createTrappedChestBlock("cedar", EnvironmentalProperties.CEDAR.chest());
+	public static final DeferredBlock<Block> CEDAR_CABINET = BLOCKS.createBlock("cedar_cabinet", CompatUtil.farmersDelight() ? FDIntegration.CEDAR_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> CEDAR_SHELF = BLOCKS.createBlock("cedar_shelf", CompatUtil.vanillaBackport() ? VBIntegration.CEDAR_SHELF : BlueprintShelfBlock::new);
 
 	// Plum //
 
@@ -330,6 +333,8 @@ public class EnvironmentalBlocks {
 	public static final DeferredBlock<Block> PLUM_BEEHIVE = BLOCKS.createBlock("plum_beehive", () -> new BlueprintBeehiveBlock(EnvironmentalProperties.PLUM.beehive()));
 	public static final DeferredBlock<BlueprintChestBlock> PLUM_CHEST = BLOCKS.createChestBlock("plum", EnvironmentalProperties.PLUM.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_PLUM_CHEST = BLOCKS.createTrappedChestBlock("plum", EnvironmentalProperties.PLUM.chest());
+	public static final DeferredBlock<Block> PLUM_CABINET = BLOCKS.createBlock("plum_cabinet", CompatUtil.farmersDelight() ? FDIntegration.PLUM_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> PLUM_SHELF = BLOCKS.createBlock("plum_shelf", CompatUtil.vanillaBackport() ? VBIntegration.PLUM_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> PLUM_LEAVES = BLOCKS.createBlock("plum_leaves", () -> new PlumLeavesBlock(EnvironmentalProperties.PLUM.leaves()));
 	public static final DeferredBlock<Block> PLUM_SAPLING = BLOCKS.createBlock("plum_sapling", () -> new SaplingBlock(EnvironmentalTreeGrowers.PLUM, EnvironmentalProperties.PLUM.sapling()));
@@ -398,6 +403,8 @@ public class EnvironmentalBlocks {
 	public static final DeferredBlock<Block> WHITE_WISTERIA_LEAF_PILE = BLOCKS.createBlock("white_wisteria_leaf_pile", () -> new LeafPileBlock(EnvironmentalProperties.WISTERIA.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> WISTERIA_CHEST = BLOCKS.createChestBlock("wisteria", EnvironmentalProperties.WISTERIA.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_WISTERIA_CHEST = BLOCKS.createTrappedChestBlock("wisteria", EnvironmentalProperties.WISTERIA.chest());
+	public static final DeferredBlock<Block> WISTERIA_CABINET = BLOCKS.createBlock("wisteria_cabinet", CompatUtil.farmersDelight() ? FDIntegration.WISTERIA_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> WISTERIA_SHELF = BLOCKS.createBlock("wisteria_shelf", CompatUtil.vanillaBackport() ? VBIntegration.WISTERIA_SHELF : BlueprintShelfBlock::new);
 
 	public static void addToBlockEntityValidBlocks(BlockEntityTypeAddBlocksEvent event) {
 		event.modify(BlockEntityType.BRUSHABLE_BLOCK, SUSPICIOUS_MUDDY_SAND.get());
@@ -410,27 +417,27 @@ public class EnvironmentalBlocks {
 				.addItemsBefore(of(Blocks.MUD_BRICKS), SMOOTH_MUD, SMOOTH_MUD_SLAB)
 				.addItemsAfter(of(Blocks.MUD_BRICK_WALL), CHISELED_MUD_BRICKS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK), WILLOW_LOG, WILLOW_WOOD, STRIPPED_WILLOW_LOG, STRIPPED_WILLOW_WOOD, WILLOW_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), WILLOW_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, Woodworks.MOD_ID), WILLOW_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						WILLOW_STAIRS, WILLOW_SLAB, WILLOW_FENCE, WILLOW_FENCE_GATE, WILLOW_DOOR, WILLOW_TRAPDOOR, WILLOW_PRESSURE_PLATE, WILLOW_BUTTON,
 						CEDAR_LOG, CEDAR_WOOD, STRIPPED_CEDAR_LOG, STRIPPED_CEDAR_WOOD, CEDAR_PLANKS
 				)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), CEDAR_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, Woodworks.MOD_ID), CEDAR_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						CEDAR_STAIRS, CEDAR_SLAB, CEDAR_FENCE, CEDAR_FENCE_GATE, CEDAR_DOOR, CEDAR_TRAPDOOR, CEDAR_PRESSURE_PLATE, CEDAR_BUTTON,
 						PINE_LOG, PINE_WOOD, STRIPPED_PINE_LOG, STRIPPED_PINE_WOOD, PINE_PLANKS
 				)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), PINE_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, Woodworks.MOD_ID), PINE_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						PINE_STAIRS, PINE_SLAB, PINE_FENCE, PINE_FENCE_GATE, PINE_DOOR, PINE_TRAPDOOR, PINE_PRESSURE_PLATE, PINE_BUTTON,
 						PLUM_LOG, PLUM_WOOD, STRIPPED_PLUM_LOG, STRIPPED_PLUM_WOOD, PLUM_PLANKS
 				)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), PLUM_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, Woodworks.MOD_ID), PLUM_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						PLUM_STAIRS, PLUM_SLAB, PLUM_FENCE, PLUM_FENCE_GATE, PLUM_DOOR, PLUM_TRAPDOOR, PLUM_PRESSURE_PLATE, PLUM_BUTTON,
 						WISTERIA_LOG, WISTERIA_WOOD, STRIPPED_WISTERIA_LOG, STRIPPED_WISTERIA_WOOD, WISTERIA_PLANKS
 				)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), WISTERIA_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, Woodworks.MOD_ID), WISTERIA_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						WISTERIA_STAIRS, WISTERIA_SLAB, WISTERIA_FENCE, WISTERIA_FENCE_GATE, WISTERIA_DOOR, WISTERIA_TRAPDOOR, WISTERIA_PRESSURE_PLATE, WISTERIA_BUTTON
 				)
@@ -477,30 +484,7 @@ public class EnvironmentalBlocks {
 				.addItemsAfter(modLoaded(Blocks.HAY_BLOCK, "berry_good"), PLUM_CRATE, CHERRY_CRATE)
 				.addItemsAfter(of(Blocks.HAY_BLOCK), CATTAIL_FLUFF_BLOCK, YAK_HAIR_BLOCK, YAK_HAIR_RUG)
 				.addItemsAfter(of(Blocks.VINE), HANGING_WILLOW_LEAVES, PINK_HANGING_WISTERIA_LEAVES, PURPLE_HANGING_WISTERIA_LEAVES, BLUE_HANGING_WISTERIA_LEAVES, WHITE_HANGING_WISTERIA_LEAVES)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), WILLOW_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), WILLOW_LEAF_PILE)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), PINE_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), PINE_LEAF_PILE)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), CEDAR_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), CEDAR_LEAF_PILE)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), CHEERFUL_PLUM_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), CHEERFUL_PLUM_LEAF_PILE)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), PLUM_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), PLUM_LEAF_PILE)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), MOODY_PLUM_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), MOODY_PLUM_LEAF_PILE)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), WISTERIA_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), WISTERIA_LEAF_PILE)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), PINK_WISTERIA_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), PINK_WISTERIA_LEAF_PILE)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), PURPLE_WISTERIA_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), PURPLE_WISTERIA_LEAF_PILE)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), BLUE_WISTERIA_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), BLUE_WISTERIA_LEAF_PILE)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), WHITE_WISTERIA_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), WHITE_WISTERIA_LEAF_PILE)
-				.addItemsBefore(of(Blocks.AZALEA_LEAVES), HIBISCUS_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), HIBISCUS_LEAF_PILE)
+				.addItemsBefore(of(Blocks.AZALEA_LEAVES), WILLOW_LEAVES, PINE_LEAVES, CEDAR_LEAVES, CHEERFUL_PLUM_LEAVES, PLUM_LEAVES, MOODY_PLUM_LEAVES, WISTERIA_LEAVES, PINK_WISTERIA_LEAVES, PURPLE_WISTERIA_LEAVES, BLUE_WISTERIA_LEAVES, WHITE_WISTERIA_LEAVES, HIBISCUS_LEAVES)
 				.addItemsBefore(of(Blocks.AZALEA), WILLOW_SAPLING, PINE_SAPLING, CEDAR_SAPLING, CHEERFUL_PLUM_SAPLING, PLUM_SAPLING, MOODY_PLUM_SAPLING, PINK_WISTERIA_SAPLING, PURPLE_WISTERIA_SAPLING, BLUE_WISTERIA_SAPLING, WHITE_WISTERIA_SAPLING)
 				.tab(COLORED_BLOCKS)
 				.addItemsAfter(of(Blocks.GLASS), MUDGLASS)
@@ -510,25 +494,18 @@ public class EnvironmentalBlocks {
 				.tab(NATURAL_BLOCKS)
 				.addItemsAfter(ofID(EnvironmentalConstants.CHICKEN_EGG_CRATE), DUCK_EGG_CRATE);
 
-		CreativeModeTabContentsPopulator.mod("woodworks_" + Environmental.MOD_ID)
+		CreativeModeTabContentsPopulator.mod(Woodworks.MOD_ID + Environmental.MOD_ID)
+				.tab(NATURAL_BLOCKS)
+				.addItemsBefore(ofID(CompatUtil.AZALEA_LEAF_PILE, Woodworks.MOD_ID), WILLOW_LEAF_PILE, PINE_LEAF_PILE, CEDAR_LEAF_PILE, CHEERFUL_PLUM_LEAF_PILE, PLUM_LEAF_PILE, MOODY_PLUM_LEAF_PILE, WISTERIA_LEAF_PILE, PINK_WISTERIA_LEAF_PILE, PURPLE_WISTERIA_LEAF_PILE, BLUE_WISTERIA_LEAF_PILE, WHITE_WISTERIA_LEAF_PILE, HIBISCUS_LEAF_PILE)
 				.tab(FUNCTIONAL_BLOCKS)
-				.addItemsBefore(ofID(EnvironmentalConstants.BAMBOO_LADDER), WILLOW_LADDER, PINE_LADDER, CEDAR_LADDER, PLUM_LADDER, WISTERIA_LADDER)
-				.addItemsBefore(ofID(EnvironmentalConstants.BAMBOO_BEEHIVE), WILLOW_BEEHIVE, PINE_BEEHIVE, CEDAR_BEEHIVE, PLUM_BEEHIVE, WISTERIA_BEEHIVE)
-				.addItemsBefore(ofID(EnvironmentalConstants.BAMBOO_BOOKSHELF), WILLOW_BOOKSHELF, CHISELED_WILLOW_BOOKSHELF, PINE_BOOKSHELF, CHISELED_PINE_BOOKSHELF, CEDAR_BOOKSHELF, CHISELED_CEDAR_BOOKSHELF, PLUM_BOOKSHELF, CHISELED_PLUM_BOOKSHELF, WISTERIA_BOOKSHELF, CHISELED_WISTERIA_BOOKSHELF)
-				.addItemsBefore(ofID(EnvironmentalConstants.BAMBOO_CLOSET), WILLOW_CHEST, PINE_CHEST, CEDAR_CHEST, PLUM_CHEST, WISTERIA_CHEST)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_LADDER), WILLOW_LADDER, PINE_LADDER, CEDAR_LADDER, PLUM_LADDER, WISTERIA_LADDER)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_BEEHIVE), WILLOW_BEEHIVE, PINE_BEEHIVE, CEDAR_BEEHIVE, PLUM_BEEHIVE, WISTERIA_BEEHIVE)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_BOOKSHELF), WILLOW_BOOKSHELF, CHISELED_WILLOW_BOOKSHELF, PINE_BOOKSHELF, CHISELED_PINE_BOOKSHELF, CEDAR_BOOKSHELF, CHISELED_CEDAR_BOOKSHELF, PLUM_BOOKSHELF, CHISELED_PLUM_BOOKSHELF, WISTERIA_BOOKSHELF, CHISELED_WISTERIA_BOOKSHELF)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_CLOSET), WILLOW_CHEST, PINE_CHEST, CEDAR_CHEST, PLUM_CHEST, WISTERIA_CHEST)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_SHELF), WILLOW_SHELF, PINE_SHELF, CEDAR_SHELF, PLUM_SHELF, WISTERIA_SHELF)
 				.tab(REDSTONE_BLOCKS)
-				.addItemsBefore(ofID(EnvironmentalConstants.TRAPPED_BAMBOO_CLOSET), TRAPPED_WILLOW_CHEST, TRAPPED_PINE_CHEST, TRAPPED_CEDAR_CHEST, TRAPPED_PLUM_CHEST, TRAPPED_WISTERIA_CHEST);
-	}
-
-	public static Predicate<ItemStack> modLoaded(ItemLike item, String... modids) {
-		return stack -> of(item).test(stack) && BlockSubRegistryHelper.areModsLoaded(modids);
-	}
-
-	public static Predicate<ItemStack> ofID(ResourceLocation location, ItemLike fallback, String... modids) {
-		return stack -> (BlockSubRegistryHelper.areModsLoaded(modids) ? of(BuiltInRegistries.ITEM.get(location)) : of(fallback)).test(stack);
-	}
-
-	public static Predicate<ItemStack> ofID(ResourceLocation location, String... modids) {
-		return stack -> (BlockSubRegistryHelper.areModsLoaded(modids) && of(BuiltInRegistries.ITEM.get(location)).test(stack));
+				.addItemsBefore(ofID(CompatUtil.TRAPPED_BAMBOO_CLOSET), TRAPPED_WILLOW_CHEST, TRAPPED_PINE_CHEST, TRAPPED_CEDAR_CHEST, TRAPPED_PLUM_CHEST, TRAPPED_WISTERIA_CHEST)
+				.tab(CompatUtil.FARMERS_DELIGHT_TAB)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_CABINET), WILLOW_CABINET, PINE_CABINET, CEDAR_CABINET, PLUM_CABINET, WISTERIA_CABINET);
 	}
 }

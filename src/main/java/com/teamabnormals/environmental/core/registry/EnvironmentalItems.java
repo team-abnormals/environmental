@@ -1,13 +1,14 @@
 package com.teamabnormals.environmental.core.registry;
 
-import com.mojang.datafixers.util.Pair;
-import com.teamabnormals.blueprint.common.item.BlueprintBoatItem;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
+import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import com.teamabnormals.blueprint.core.util.registry.ItemSubRegistryHelper;
 import com.teamabnormals.environmental.common.item.*;
 import com.teamabnormals.environmental.core.Environmental;
 import com.teamabnormals.environmental.core.other.EnvironmentalArmorMaterials;
+import com.teamabnormals.environmental.core.other.EnvironmentalEnums;
 import com.teamabnormals.environmental.core.other.tags.EnvironmentalBannerPatternTags;
 import com.teamabnormals.environmental.core.registry.datapack.EnvironmentalJukeboxSongs;
 import com.teamabnormals.environmental.core.registry.datapack.EnvironmentalTrimPatterns;
@@ -18,7 +19,6 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.ArmorItem.Type;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -50,25 +50,30 @@ public class EnvironmentalItems {
 	public static final DeferredItem<Item> YAK_HAIR = ITEMS.createItem("yak_hair", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> YAK_PANTS = ITEMS.createItem("yak_pants", () -> new YakPantsItem(EnvironmentalArmorMaterials.YAK, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(Type.LEGGINGS.getDurability(5))));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> WILLOW_BOAT = ITEMS.createBoatAndChestBoatItem("willow", EnvironmentalBlocks.WILLOW_PLANKS);
-	public static final DeferredItem<Item> WILLOW_FURNACE_BOAT = ITEMS.createItem("willow_furnace_boat", ModList.get().isLoaded("boatload") ? EnvironmentalBoatTypes.WILLOW_FURNACE_BOAT : () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> LARGE_WILLOW_BOAT = ITEMS.createItem("large_willow_boat", ModList.get().isLoaded("boatload") ? EnvironmentalBoatTypes.LARGE_WILLOW_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> WILLOW_BOAT = ITEMS.createItem("willow_boat", () -> new BoatItem(false, EnvironmentalEnums.WILLOW_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> WILLOW_CHEST_BOAT = ITEMS.createItem("willow_chest_boat", () -> new BoatItem(true, EnvironmentalEnums.WILLOW_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> WILLOW_FURNACE_BOAT = ITEMS.createItem("willow_furnace_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.WILLOW_FURNACE_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> LARGE_WILLOW_BOAT = ITEMS.createItem("large_willow_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.LARGE_WILLOW_BOAT : () -> new Item(new Item.Properties()));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> PINE_BOAT = ITEMS.createBoatAndChestBoatItem("pine", EnvironmentalBlocks.PINE_PLANKS);
-	public static final DeferredItem<Item> PINE_FURNACE_BOAT = ITEMS.createItem("pine_furnace_boat", ModList.get().isLoaded("boatload") ? EnvironmentalBoatTypes.PINE_FURNACE_BOAT : () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> LARGE_PINE_BOAT = ITEMS.createItem("large_pine_boat", ModList.get().isLoaded("boatload") ? EnvironmentalBoatTypes.LARGE_PINE_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> PINE_BOAT = ITEMS.createItem("pine_boat", () -> new BoatItem(false, EnvironmentalEnums.PINE_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> PINE_CHEST_BOAT = ITEMS.createItem("pine_chest_boat", () -> new BoatItem(true, EnvironmentalEnums.PINE_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> PINE_FURNACE_BOAT = ITEMS.createItem("pine_furnace_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.PINE_FURNACE_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> LARGE_PINE_BOAT = ITEMS.createItem("large_pine_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.LARGE_PINE_BOAT : () -> new Item(new Item.Properties()));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> CEDAR_BOAT = ITEMS.createBoatAndChestBoatItem("cedar", EnvironmentalBlocks.CEDAR_PLANKS);
-	public static final DeferredItem<Item> CEDAR_FURNACE_BOAT = ITEMS.createItem("cedar_furnace_boat", ModList.get().isLoaded("boatload") ? EnvironmentalBoatTypes.CEDAR_FURNACE_BOAT : () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> LARGE_CEDAR_BOAT = ITEMS.createItem("large_cedar_boat", ModList.get().isLoaded("boatload") ? EnvironmentalBoatTypes.LARGE_CEDAR_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> CEDAR_BOAT = ITEMS.createItem("cedar_boat", () -> new BoatItem(false, EnvironmentalEnums.CEDAR_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> CEDAR_CHEST_BOAT = ITEMS.createItem("cedar_chest_boat", () -> new BoatItem(true, EnvironmentalEnums.CEDAR_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> CEDAR_FURNACE_BOAT = ITEMS.createItem("cedar_furnace_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.CEDAR_FURNACE_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> LARGE_CEDAR_BOAT = ITEMS.createItem("large_cedar_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.LARGE_CEDAR_BOAT : () -> new Item(new Item.Properties()));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> WISTERIA_BOAT = ITEMS.createBoatAndChestBoatItem("wisteria", EnvironmentalBlocks.WISTERIA_PLANKS);
-	public static final DeferredItem<Item> WISTERIA_FURNACE_BOAT = ITEMS.createItem("wisteria_furnace_boat", ModList.get().isLoaded("boatload") ? EnvironmentalBoatTypes.WISTERIA_FURNACE_BOAT : () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> LARGE_WISTERIA_BOAT = ITEMS.createItem("large_wisteria_boat", ModList.get().isLoaded("boatload") ? EnvironmentalBoatTypes.LARGE_WISTERIA_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> WISTERIA_BOAT = ITEMS.createItem("wisteria_boat", () -> new BoatItem(false, EnvironmentalEnums.WISTERIA_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> WISTERIA_CHEST_BOAT = ITEMS.createItem("wisteria_chest_boat", () -> new BoatItem(true, EnvironmentalEnums.WISTERIA_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> WISTERIA_FURNACE_BOAT = ITEMS.createItem("wisteria_furnace_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.WISTERIA_FURNACE_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> LARGE_WISTERIA_BOAT = ITEMS.createItem("large_wisteria_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.LARGE_WISTERIA_BOAT : () -> new Item(new Item.Properties()));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> PLUM_BOAT = ITEMS.createBoatAndChestBoatItem("plum", EnvironmentalBlocks.PLUM_PLANKS);
-	public static final DeferredItem<Item> PLUM_FURNACE_BOAT = ITEMS.createItem("plum_furnace_boat", ModList.get().isLoaded("boatload") ? EnvironmentalBoatTypes.PLUM_FURNACE_BOAT : () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> LARGE_PLUM_BOAT = ITEMS.createItem("large_plum_boat", ModList.get().isLoaded("boatload") ? EnvironmentalBoatTypes.LARGE_PLUM_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> PLUM_BOAT = ITEMS.createItem("plum_boat", () -> new BoatItem(false, EnvironmentalEnums.PLUM_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> PLUM_CHEST_BOAT = ITEMS.createItem("plum_chest_boat", () -> new BoatItem(true, EnvironmentalEnums.PLUM_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> PLUM_FURNACE_BOAT = ITEMS.createItem("plum_furnace_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.PLUM_FURNACE_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> LARGE_PLUM_BOAT = ITEMS.createItem("large_plum_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.LARGE_PLUM_BOAT : () -> new Item(new Item.Properties()));
 
 	public static final DeferredItem<Item> CATTAIL_FLUFF = ITEMS.createItem("cattail_fluff", () -> new ItemNameBlockItem(EnvironmentalBlocks.CATTAIL_SPROUT.get(), new Item.Properties()));
 	public static final DeferredItem<Item> DUCKWEED = ITEMS.createItem("duckweed", () -> new PlaceOnWaterBlockItem(EnvironmentalBlocks.DUCKWEED.get(), new Item.Properties()));
@@ -141,16 +146,16 @@ public class EnvironmentalItems {
 				.tab(TOOLS_AND_UTILITIES)
 				.addItemsBefore(of(Items.TROPICAL_FISH_BUCKET), KOI_BUCKET)
 				.addItemsBefore(of(Items.TADPOLE_BUCKET), SLABFISH_BUCKET)
-				.addItemsBefore(of(Items.BAMBOO_RAFT), WILLOW_BOAT.getFirst(), WILLOW_BOAT.getSecond())
-				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, "boatload"), WILLOW_FURNACE_BOAT, LARGE_WILLOW_BOAT)
-				.addItemsBefore(of(Items.BAMBOO_RAFT), PINE_BOAT.getFirst(), PINE_BOAT.getSecond())
-				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, "boatload"), PINE_FURNACE_BOAT, LARGE_PINE_BOAT)
-				.addItemsBefore(of(Items.BAMBOO_RAFT), CEDAR_BOAT.getFirst(), CEDAR_BOAT.getSecond())
-				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, "boatload"), CEDAR_FURNACE_BOAT, LARGE_CEDAR_BOAT)
-				.addItemsBefore(of(Items.BAMBOO_RAFT), PLUM_BOAT.getFirst(), PLUM_BOAT.getSecond())
-				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, "boatload"), PLUM_FURNACE_BOAT, LARGE_PLUM_BOAT)
-				.addItemsBefore(of(Items.BAMBOO_RAFT), WISTERIA_BOAT.getFirst(), WISTERIA_BOAT.getSecond())
-				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, "boatload"), WISTERIA_FURNACE_BOAT, LARGE_WISTERIA_BOAT)
+				.addItemsBefore(of(Items.BAMBOO_RAFT), WILLOW_BOAT, WILLOW_CHEST_BOAT)
+				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, CompatUtil.BOATLOAD), WILLOW_FURNACE_BOAT, LARGE_WILLOW_BOAT)
+				.addItemsBefore(of(Items.BAMBOO_RAFT), PINE_BOAT, PINE_CHEST_BOAT)
+				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, CompatUtil.BOATLOAD), PINE_FURNACE_BOAT, LARGE_PINE_BOAT)
+				.addItemsBefore(of(Items.BAMBOO_RAFT), CEDAR_BOAT, CEDAR_CHEST_BOAT)
+				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, CompatUtil.BOATLOAD), CEDAR_FURNACE_BOAT, LARGE_CEDAR_BOAT)
+				.addItemsBefore(of(Items.BAMBOO_RAFT), PLUM_BOAT, PLUM_CHEST_BOAT)
+				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, CompatUtil.BOATLOAD), PLUM_FURNACE_BOAT, LARGE_PLUM_BOAT)
+				.addItemsBefore(of(Items.BAMBOO_RAFT), WISTERIA_BOAT, WISTERIA_CHEST_BOAT)
+				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, CompatUtil.BOATLOAD), WISTERIA_FURNACE_BOAT, LARGE_WISTERIA_BOAT)
 				.addItemsBefore(of(Items.MUSIC_DISC_5), MUSIC_DISC_LEAVING_HOME, MUSIC_DISC_SLABRAVE)
 				.tab(NATURAL_BLOCKS)
 				.addItemsBefore(of(Items.TORCHFLOWER_SEEDS), CATTAIL_FLUFF)

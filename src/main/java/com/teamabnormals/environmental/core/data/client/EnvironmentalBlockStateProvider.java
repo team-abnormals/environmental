@@ -52,6 +52,8 @@ public class EnvironmentalBlockStateProvider extends BlueprintBlockStateProvider
 		this.crossBlockWithPot(WILLOW_SAPLING, POTTED_WILLOW_SAPLING);
 		this.woodworksBlocks(WILLOW_PLANKS, WILLOW_BOARDS, WILLOW_LADDER, WILLOW_BOOKSHELF, WILLOW_BEEHIVE, WILLOW_CHEST, TRAPPED_WILLOW_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_WILLOW_BOOKSHELF, DEFAULT_BOOKSHELF_POSITIONS);
+		this.shelfBlock(WILLOW_SHELF, STRIPPED_WILLOW_LOG);
+		this.cabinetBlock(WILLOW_CABINET);
 
 		this.blockFamily(EnvironmentalBlockFamilies.PINE_PLANKS_FAMILY);
 		this.logBlocks(PINE_LOG, PINE_WOOD);
@@ -61,6 +63,8 @@ public class EnvironmentalBlockStateProvider extends BlueprintBlockStateProvider
 		this.crossBlockWithPot(PINE_SAPLING, POTTED_PINE_SAPLING);
 		this.woodworksBlocks(PINE_PLANKS, PINE_BOARDS, PINE_LADDER, PINE_BOOKSHELF, PINE_BEEHIVE, PINE_CHEST, TRAPPED_PINE_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_PINE_BOOKSHELF, ALTERNATE_BOOKSHELF_POSITIONS);
+		this.shelfBlock(PINE_SHELF, STRIPPED_PINE_LOG);
+		this.cabinetBlock(PINE_CABINET);
 
 		this.cubeColumnBlock(PINECONE);
 		this.cubeColumnBlock(WAXED_PINECONE, PINECONE);
@@ -73,6 +77,8 @@ public class EnvironmentalBlockStateProvider extends BlueprintBlockStateProvider
 		this.crossBlockWithPot(CEDAR_SAPLING, POTTED_CEDAR_SAPLING);
 		this.woodworksBlocks(CEDAR_PLANKS, CEDAR_BOARDS, CEDAR_LADDER, CEDAR_BOOKSHELF, CEDAR_BEEHIVE, CEDAR_CHEST, TRAPPED_CEDAR_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_CEDAR_BOOKSHELF, ALTERNATE_BOOKSHELF_POSITIONS);
+		this.shelfBlock(CEDAR_SHELF, STRIPPED_CEDAR_LOG);
+		this.cabinetBlock(CEDAR_CABINET);
 
 		this.blockFamily(EnvironmentalBlockFamilies.PLUM_PLANKS_FAMILY);
 		this.logBlocks(PLUM_LOG, PLUM_WOOD);
@@ -86,6 +92,8 @@ public class EnvironmentalBlockStateProvider extends BlueprintBlockStateProvider
 		this.crossBlockWithPot(MOODY_PLUM_SAPLING, POTTED_MOODY_PLUM_SAPLING);
 		this.woodworksBlocks(PLUM_PLANKS, PLUM_BOARDS, PLUM_LADDER, PLUM_BOOKSHELF, PLUM_BEEHIVE, PLUM_CHEST, TRAPPED_PLUM_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_PLUM_BOOKSHELF, DEFAULT_BOOKSHELF_POSITIONS);
+		this.shelfBlock(PLUM_SHELF, STRIPPED_PLUM_LOG);
+		this.cabinetBlock(PLUM_CABINET);
 
 		this.blockFamily(EnvironmentalBlockFamilies.WISTERIA_PLANKS_FAMILY);
 		this.logBlocks(WISTERIA_LOG, WISTERIA_WOOD);
@@ -102,6 +110,8 @@ public class EnvironmentalBlockStateProvider extends BlueprintBlockStateProvider
 		this.leafPileBlock(PURPLE_WISTERIA_LEAVES, PURPLE_WISTERIA_LEAF_PILE);
 		this.leafPileBlock(WHITE_WISTERIA_LEAVES, WHITE_WISTERIA_LEAF_PILE);
 		this.chiseledBookshelfBlock(CHISELED_WISTERIA_BOOKSHELF, WISTERIA_BOOKSHELF_POSITIONS);
+		this.shelfBlock(WISTERIA_SHELF, STRIPPED_WISTERIA_LOG);
+		this.cabinetBlock(WISTERIA_CABINET);
 
 		this.leavesBlocks(HIBISCUS_LEAVES, HIBISCUS_LEAF_PILE);
 
