@@ -1,5 +1,6 @@
 package com.teamabnormals.environmental.core;
 
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
 import com.teamabnormals.environmental.client.resources.SlabfishSpriteUploader;
 import com.teamabnormals.environmental.common.network.message.OpenSlabfishInventoryPayload;
@@ -14,6 +15,8 @@ import com.teamabnormals.environmental.core.data.server.modifiers.EnvironmentalD
 import com.teamabnormals.environmental.core.data.server.tags.*;
 import com.teamabnormals.environmental.core.other.*;
 import com.teamabnormals.environmental.core.registry.*;
+import com.teamabnormals.environmental.integration.farmersdelight.FDIntegration;
+import com.teamabnormals.environmental.integration.vanillabackport.VBIntegration;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -77,6 +80,9 @@ public class Environmental {
 
 		container.registerConfig(Type.COMMON, EnvironmentalConfig.COMMON_SPEC);
 		container.registerConfig(Type.CLIENT, EnvironmentalConfig.CLIENT_SPEC);
+
+		if (CompatUtil.farmersDelight()) bus.register(FDIntegration.class);
+		if (CompatUtil.vanillaBackport()) bus.register(VBIntegration.class);
 	}
 
 	private void commonSetup(FMLCommonSetupEvent event) {
