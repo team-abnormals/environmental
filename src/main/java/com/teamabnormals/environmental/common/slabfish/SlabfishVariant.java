@@ -19,6 +19,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.resources.RegistryFixedCodec;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
@@ -66,18 +67,13 @@ public record SlabfishVariant(Component description, ResourceLocation texture, O
 		return true;
 	}
 
-	public Holder<SlabfishVariant> holder(Level level) {
-		Registry<SlabfishVariant> registry = SlabfishHelper.slabfishTypes(level.registryAccess());
-		return registry.getHolderOrThrow(registry.getResourceKey(this).get());
-	}
-
 	public boolean is(Level level, TagKey<SlabfishVariant> tag) {
 		Registry<SlabfishVariant> registry = SlabfishHelper.slabfishTypes(level.registryAccess());
 		Optional<HolderSet.Named<SlabfishVariant>> set = registry.getTag(tag);
-		if (set.isEmpty())
-			return false;
-
-		return set.get().contains(this.holder(level));
+		return set.map(holders -> {
+			Optional<ResourceKey<SlabfishVariant>> key = registry.getResourceKey(this);
+			return key.isPresent() && holders.contains(registry.getHolderOrThrow(key.get()));
+		}).orElse(false);
 	}
 
 	public static boolean canBeSold(Holder<SlabfishVariant> variant) {
