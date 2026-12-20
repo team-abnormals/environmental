@@ -132,11 +132,11 @@ public class EnvironmentalSlabfishVariants {
 		register(context, ICE_SPIKES, 1, Biomes.ICE_SPIKES);
 		register(context, MANGROVE, 1, Biomes.MANGROVE_SWAMP);
 		register(context, MOUNTAIN, 1, spawn(), or(biome(context, Biomes.MEADOW), biome(context, Biomes.STONY_PEAKS)));
-		register(context, SNOWY, 1, Tags.Biomes.IS_SNOWY);
+		register(context, SNOWY, 1, spawn(), or(biome(context, Tags.Biomes.IS_SNOWY), biome(context, Biomes.FROZEN_RIVER)));
 
 		register(context, FROZEN_OCEAN, 2, spawn(), or(biome(context, Biomes.FROZEN_OCEAN), biome(context, Biomes.DEEP_FROZEN_OCEAN)));
-		register(context, MUSHROOM, 2, or(and(spawn(), biome(context, Biomes.MUSHROOM_FIELDS)), and(new SlabfishEventCondition(Event.LIGHTNING), new SlabfishTypeCondition(BROWN_MUSHROOM.location()))));
-		register(context, BROWN_MUSHROOM, 2, new SlabfishEventCondition(Event.LIGHTNING), new SlabfishTypeCondition(MUSHROOM.location()));
+		register(context, MUSHROOM, 12, or(and(spawn(), biome(context, Biomes.MUSHROOM_FIELDS)), and(new SlabfishEventCondition(Event.LIGHTNING), new SlabfishTypeCondition(BROWN_MUSHROOM.location()))));
+		register(context, BROWN_MUSHROOM, 12, new SlabfishEventCondition(Event.LIGHTNING), new SlabfishTypeCondition(MUSHROOM.location()));
 
 		register(context, TOTEM, 3, spawn(), new SlabfishRaidCondition());
 		register(context, NIGHTMARE, 3, spawn(), new SlabfishInsomniaCondition(), new SlabfishTimeCondition(Time.NIGHT));

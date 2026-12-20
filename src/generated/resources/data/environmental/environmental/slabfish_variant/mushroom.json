@@ -42,6 +42,6 @@
   "description": {
     "translate": "slabfish_variant.environmental.mushroom"
   },
-  "priority": 2,
+  "priority": 12,
   "texture": "environmental:variant/mushroom"
 }

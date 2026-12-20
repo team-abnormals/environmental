@@ -21,7 +21,7 @@ public record SlabfishTypeCondition(ResourceLocation... types) implements Slabfi
 	@Override
 	public boolean test(SlabfishConditionContext context) {
 		for (ResourceLocation slabfishType : this.types)
-			if (slabfishType.equals(context.getSlabfishType()))
+			if (context.getSlabfishType().is(slabfishType))
 				return true;
 		return false;
 	}

@@ -8,8 +8,17 @@
       ]
     },
     {
-      "type": "environmental:in_biome",
-      "biomes": "#c:is_snowy"
+      "type": "environmental:or",
+      "conditions": [
+        {
+          "type": "environmental:in_biome",
+          "biomes": "#c:is_snowy"
+        },
+        {
+          "type": "environmental:in_biome",
+          "biomes": "minecraft:frozen_river"
+        }
+      ]
     }
   ],
   "description": {
